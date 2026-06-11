@@ -1,0 +1,25 @@
+sort Syllable = struct This | Is | The | House | Of | San | ta | Claus;
+     Point = struct Roof | TopLeft | TopRight | BottomLeft | BottomRight;
+     Line = struct L(s: Point, t: Point);
+
+map  valid: Line -> Bool;
+
+var  p1,p2: Point;
+eqn  (p1 == Roof && p2 in {TopLeft, TopRight})  ->  valid(L(p1, p2))  =  true;
+     (p1 == Roof && !(p2 in {TopLeft, TopRight}))  ->  valid(L(p1, p2))  =  false;
+     (p1 == TopLeft && p2 in {Roof, TopRight, BottomLeft, BottomRight})  ->  valid(L(p1, p2))  =  true;
+     (p1 == TopLeft && !(p2 in {Roof, TopRight, BottomLeft, BottomRight}))  ->  valid(L(p1, p2))  =  false;
+     (p1 == TopRight && p2 in {Roof, TopLeft, BottomLeft, BottomRight})  ->  valid(L(p1, p2))  =  true;
+     (p1 == TopRight && !(p2 in {Roof, TopLeft, BottomLeft, BottomRight}))  ->  valid(L(p1, p2))  =  false;
+     (p1 == BottomLeft && p2 in {TopLeft, TopRight, BottomRight})  ->  valid(L(p1, p2))  =  true;
+     (p1 == BottomLeft && !(p2 in {TopLeft, TopRight, BottomRight}))  ->  valid(L(p1, p2))  =  false;
+     (p1 == BottomRight && p2 in {TopLeft, TopRight, BottomLeft})  ->  valid(L(p1, p2))  =  true;
+     (p1 == BottomRight && !(p2 in {TopLeft, TopRight, BottomLeft}))  ->  valid(L(p1, p2))  =  false;
+
+glob dc: Point;
+     dc1: FSet(Line);
+
+pbes nu X(s1: Pos, p: Point, drawn: FSet(Line)) =
+       exists p4: Point. (exists p3: Point. val(p3 == p4) && val(s1 == 2) && ((exists p2: Point. val(false)) || (exists next2: Point, sy2: Syllable. val(sy2 == This) && val(1 == 1 && valid(L(p3, next2)) && !(L(p3, next2) in {}) && !(L(next2, p3) in {})) && ((exists p4: Point. val(false)) || (exists next3: Point, sy3: Syllable. val(sy3 == Is) && val(1 == 1 && valid(L(next2, next3)) && !(L(next2, next3) in {} + {L(p3, next2)}) && !(L(next3, next2) in {} + {L(p3, next2)})) && ((exists p7: Point. val(false)) || (exists next6: Point, sy6: Syllable. val(sy6 == The) && val(1 == 1 && valid(L(next3, next6)) && !(L(next3, next6) in {} + {L(p3, next2)} + {L(next2, next3)}) && !(L(next6, next3) in {} + {L(p3, next2)} + {L(next2, next3)})) && ((exists p8: Point. val(false)) || (exists next7: Point, sy7: Syllable. val(sy7 == House) && val(1 == 1 && valid(L(next6, next7)) && !(L(next6, next7) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)}) && !(L(next7, next6) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)})) && ((exists p11: Point. val(false)) || (exists next10: Point, sy10: Syllable. val(sy10 == Of) && val(1 == 1 && valid(L(next7, next10)) && !(L(next7, next10) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)}) && !(L(next10, next7) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)})) && ((exists p12: Point. val(false)) || (exists next11: Point, sy11: Syllable. val(sy11 == San) && val(1 == 1 && valid(L(next10, next11)) && !(L(next10, next11) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)} + {L(next7, next10)}) && !(L(next11, next10) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)} + {L(next7, next10)})) && ((exists p15: Point. val(false)) || (exists next14: Point, sy14: Syllable. val(sy14 == ta) && val(1 == 1 && valid(L(next11, next14)) && !(L(next11, next14) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)} + {L(next7, next10)} + {L(next10, next11)}) && !(L(next14, next11) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)} + {L(next7, next10)} + {L(next10, next11)})) && ((exists p16: Point. val(false)) || (exists next15: Point, sy15: Syllable. val(sy15 == Claus) && val(1 == 1 && valid(L(next14, next15)) && !(L(next14, next15) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)} + {L(next7, next10)} + {L(next10, next11)} + {L(next11, next14)}) && !(L(next15, next14) in {} + {L(p3, next2)} + {L(next2, next3)} + {L(next3, next6)} + {L(next6, next7)} + {L(next7, next10)} + {L(next10, next11)} + {L(next11, next14)}))))))))))))))))))) || (exists next: Point, sy: Syllable. val(false));
+
+init X(2, dc, dc1);

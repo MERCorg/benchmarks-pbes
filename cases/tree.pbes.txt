@@ -1,0 +1,8 @@
+map  N: Pos;
+
+eqn  N  =  512;
+
+pbes nu Y(n_X: Pos) =
+       val(n_X <= 512) && (val(!(n_X <= 512)) || Y(2 * n_X + 1)) && (val(!(n_X <= 512)) || Y(2 * n_X));
+
+init Y(1);

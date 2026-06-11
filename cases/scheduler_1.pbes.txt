@@ -1,0 +1,35 @@
+sort Enum3 = struct e2_3 | e1_3 | e0_3;
+
+map  C3_: Enum3 # Nat # Nat # Nat -> Nat;
+     C3_1: Enum3 # Pos # Pos # Pos -> Pos;
+     C3_2: Enum3 # Bool # Bool # Bool -> Bool;
+
+var  x2,y3,y2,y1: Nat;
+     e1,e2,e3: Enum3;
+     x3,y6,y5,y4: Pos;
+     x4,y9,y8,y7: Bool;
+eqn  C3_(e1, x2, x2, x2)  =  x2;
+     C3_(e2_3, y3, y2, y1)  =  y3;
+     C3_(e1_3, y3, y2, y1)  =  y2;
+     C3_(e0_3, y3, y2, y1)  =  y1;
+     C3_1(e2, x3, x3, x3)  =  x3;
+     C3_1(e2_3, y6, y5, y4)  =  y6;
+     C3_1(e1_3, y6, y5, y4)  =  y5;
+     C3_1(e0_3, y6, y5, y4)  =  y4;
+     C3_2(e3, x4, x4, x4)  =  x4;
+     C3_2(e2_3, y9, y8, y7)  =  y9;
+     C3_2(e1_3, y9, y8, y7)  =  y8;
+     C3_2(e0_3, y9, y8, y7)  =  y7;
+
+pbes nu X(s1_Start,s2_Cycler,s3_Cycler: Pos) =
+       forall i1: Nat. Y0(s1_Start, s2_Cycler, s3_Cycler, i1);
+     nu Y0(s1_Start,s2_Cycler,s3_Cycler: Pos, i1: Nat) =
+       Z0(s1_Start, s2_Cycler, s3_Cycler, i1) && (val(!(s2_Cycler == 2)) || Y0(s1_Start, 3, s3_Cycler, i1)) && (forall e4_Cycler: Bool. val(!if(e4_Cycler, s2_Cycler == 4, s2_Cycler == 3)) || Y0(s1_Start, if(e4_Cycler, 1, 5), s3_Cycler, i1)) && (val(!(s3_Cycler == 2)) || Y0(s1_Start, s2_Cycler, 3, i1)) && (forall e6_Cycler: Bool. val(!if(e6_Cycler, s3_Cycler == 4, s3_Cycler == 3)) || Y0(s1_Start, s2_Cycler, if(e6_Cycler, 1, 5), i1)) && (forall e_Cycler,e5_Cycler: Enum3. val(!((C3_2(e_Cycler, s2_Cycler == 5, s2_Cycler == 3, s2_Cycler == 1) && C3_2(e5_Cycler, s3_Cycler == 5, s3_Cycler == 3, s3_Cycler == 1)) && C3_(e5_Cycler, 0, 0, 1) == C3_(e_Cycler, 1, 1, 0))) || Y0(s1_Start, C3_1(e_Cycler, 1, 4, 2), C3_1(e5_Cycler, 1, 4, 2), i1)) && (forall e_Cycler: Enum3. val(!((s1_Start == 1 && C3_2(e_Cycler, s2_Cycler == 5, s2_Cycler == 3, s2_Cycler == 1)) && C3_(e_Cycler, 1, 1, 0) == 0)) || Y0(2, C3_1(e_Cycler, 1, 4, 2), s3_Cycler, i1)) && (forall e5_Cycler: Enum3. val(!((s1_Start == 1 && C3_2(e5_Cycler, s3_Cycler == 5, s3_Cycler == 3, s3_Cycler == 1)) && C3_(e5_Cycler, 0, 0, 1) == 0)) || Y0(2, s2_Cycler, C3_1(e5_Cycler, 1, 4, 2), i1));
+     nu Z0(s1_Start,s2_Cycler,s3_Cycler: Pos, i1: Nat) =
+       X1(s1_Start, s2_Cycler, s3_Cycler, i1);
+     mu X1(s1_Start,s2_Cycler,s3_Cycler: Pos, i1: Nat) =
+       Y1(s1_Start, s2_Cycler, s3_Cycler, i1);
+     nu Y1(s1_Start,s2_Cycler,s3_Cycler: Pos, i1: Nat) =
+       (val(!(0 == i1)) || val(!(s2_Cycler == 2)) || Z0(s1_Start, 3, s3_Cycler, i1)) && (forall e4_Cycler: Bool. val(true)) && (val(!(1 == i1)) || val(!(s3_Cycler == 2)) || Z0(s1_Start, s2_Cycler, 3, i1)) && (forall e6_Cycler: Bool. val(true)) && (forall e_Cycler,e5_Cycler: Enum3. val(true)) && (forall e_Cycler: Enum3. val(true)) && (forall e5_Cycler: Enum3. val(true)) && ((val(!(0 == i1)) || val(!(s2_Cycler == 2))) && (forall e4_Cycler: Bool. val(true)) && (val(!(1 == i1)) || val(!(s3_Cycler == 2))) && (forall e6_Cycler: Bool. val(true)) && (forall e_Cycler,e5_Cycler: Enum3. val(true)) && (forall e_Cycler: Enum3. val(true)) && (forall e5_Cycler: Enum3. val(true)) || (val(0 == i1) || val(!(s2_Cycler == 2)) || X1(s1_Start, 3, s3_Cycler, i1)) && (forall e4_Cycler: Bool. val(!if(e4_Cycler, s2_Cycler == 4, s2_Cycler == 3)) || X1(s1_Start, if(e4_Cycler, 1, 5), s3_Cycler, i1)) && (val(1 == i1) || val(!(s3_Cycler == 2)) || X1(s1_Start, s2_Cycler, 3, i1)) && (forall e6_Cycler: Bool. val(!if(e6_Cycler, s3_Cycler == 4, s3_Cycler == 3)) || X1(s1_Start, s2_Cycler, if(e6_Cycler, 1, 5), i1)) && (forall e_Cycler,e5_Cycler: Enum3. val(!((C3_2(e_Cycler, s2_Cycler == 5, s2_Cycler == 3, s2_Cycler == 1) && C3_2(e5_Cycler, s3_Cycler == 5, s3_Cycler == 3, s3_Cycler == 1)) && C3_(e5_Cycler, 0, 0, 1) == C3_(e_Cycler, 1, 1, 0))) || X1(s1_Start, C3_1(e_Cycler, 1, 4, 2), C3_1(e5_Cycler, 1, 4, 2), i1)) && (forall e_Cycler: Enum3. val(!((s1_Start == 1 && C3_2(e_Cycler, s2_Cycler == 5, s2_Cycler == 3, s2_Cycler == 1)) && C3_(e_Cycler, 1, 1, 0) == 0)) || X1(2, C3_1(e_Cycler, 1, 4, 2), s3_Cycler, i1)) && (forall e5_Cycler: Enum3. val(!((s1_Start == 1 && C3_2(e5_Cycler, s3_Cycler == 5, s3_Cycler == 3, s3_Cycler == 1)) && C3_(e5_Cycler, 0, 0, 1) == 0)) || X1(2, s2_Cycler, C3_1(e5_Cycler, 1, 4, 2), i1))) && (val(0 == i1) || val(!(s2_Cycler == 2)) || Y1(s1_Start, 3, s3_Cycler, i1)) && (forall e4_Cycler: Bool. val(!if(e4_Cycler, s2_Cycler == 4, s2_Cycler == 3)) || Y1(s1_Start, if(e4_Cycler, 1, 5), s3_Cycler, i1)) && (val(1 == i1) || val(!(s3_Cycler == 2)) || Y1(s1_Start, s2_Cycler, 3, i1)) && (forall e6_Cycler: Bool. val(!if(e6_Cycler, s3_Cycler == 4, s3_Cycler == 3)) || Y1(s1_Start, s2_Cycler, if(e6_Cycler, 1, 5), i1)) && (forall e_Cycler,e5_Cycler: Enum3. val(!((C3_2(e_Cycler, s2_Cycler == 5, s2_Cycler == 3, s2_Cycler == 1) && C3_2(e5_Cycler, s3_Cycler == 5, s3_Cycler == 3, s3_Cycler == 1)) && C3_(e5_Cycler, 0, 0, 1) == C3_(e_Cycler, 1, 1, 0))) || Y1(s1_Start, C3_1(e_Cycler, 1, 4, 2), C3_1(e5_Cycler, 1, 4, 2), i1)) && (forall e_Cycler: Enum3. val(!((s1_Start == 1 && C3_2(e_Cycler, s2_Cycler == 5, s2_Cycler == 3, s2_Cycler == 1)) && C3_(e_Cycler, 1, 1, 0) == 0)) || Y1(2, C3_1(e_Cycler, 1, 4, 2), s3_Cycler, i1)) && (forall e5_Cycler: Enum3. val(!((s1_Start == 1 && C3_2(e5_Cycler, s3_Cycler == 5, s3_Cycler == 3, s3_Cycler == 1)) && C3_(e5_Cycler, 0, 0, 1) == 0)) || Y1(2, s2_Cycler, C3_1(e5_Cycler, 1, 4, 2), i1));
+
+init X(1, 1, 1);

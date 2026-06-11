@@ -1,0 +1,6 @@
+glob dc,dc1: Nat;
+
+pbes nu X(s1_X: Pos, m_X,n_X: Nat) =
+       val(exists n1: Nat. n1 == 41 || n1 == 42);
+
+init X(1, dc, 0);

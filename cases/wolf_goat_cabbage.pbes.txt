@@ -1,0 +1,24 @@
+sort Item = struct wolf | goat | cabbage;
+     Position = struct left | right;
+     Shores = struct shores(Set(Item), Set(Item));
+
+map  opp: Position -> Position;
+     items: Shores # Position -> Set(Item);
+     update: Shores # Position # Item -> Shores;
+
+var  s,t: Set(Item);
+     i: Item;
+eqn  opp(left)  =  right;
+     opp(right)  =  left;
+     items(shores(s, t), left)  =  s;
+     items(shores(s, t), right)  =  t;
+     update(shores(s, t), right, i)  =  shores(s - {i}, t + {i});
+     update(shores(s, t), left, i)  =  shores(s + {i}, t - {i});
+
+glob dc,dc4: Shores;
+     dc1,dc5: Position;
+
+pbes nu Y(s1_WGC: Pos, s_WGC: Shores, p_WGC: Position) =
+       (val(s1_WGC == 1 && items(s_WGC, right) == {wolf, goat, cabbage} && !({wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat}) && !({goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage})) || (exists i_WGC: Item. val(s1_WGC == 1 && i_WGC in items(s_WGC, p_WGC) && !({wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat}) && !({goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage}))) || val(s1_WGC == 1 && !({wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat}) && !({goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage})) || (exists e1_WGC: Bool. val(if(e1_WGC, s1_WGC == 1 && {goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage}, s1_WGC == 1 && {wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat})))) && (val(!(s1_WGC == 1 && items(s_WGC, right) == {wolf, goat, cabbage} && !({wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat}) && !({goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage}))) || Y(2, dc4, dc5)) && (forall i_WGC: Item. val(!(s1_WGC == 1 && i_WGC in items(s_WGC, p_WGC) && !({wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat}) && !({goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage}))) || Y(1, update(s_WGC, opp(p_WGC), i_WGC), opp(p_WGC))) && (val(!(s1_WGC == 1 && !({wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat}) && !({goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage}))) || Y(1, s_WGC, opp(p_WGC))) && (forall e1_WGC: Bool. val(!if(e1_WGC, s1_WGC == 1 && {goat, cabbage} * items(s_WGC, opp(p_WGC)) == {goat, cabbage}, s1_WGC == 1 && {wolf, goat} * items(s_WGC, opp(p_WGC)) == {wolf, goat})) || Y(2, dc, dc1));
+
+init Y(1, shores({wolf, goat, cabbage}, {}), left);

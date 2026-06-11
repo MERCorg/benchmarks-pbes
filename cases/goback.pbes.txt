@@ -1,0 +1,8 @@
+map  N: Pos;
+
+eqn  N  =  1000;
+
+pbes nu Y(i_X: Pos) =
+       (exists j_X: Pos. val(j_X <= i_X + 1 && j_X <= 1000)) && (forall j_X: Pos. val(!(j_X <= i_X + 1 && j_X <= 1000)) || Y(j_X));
+
+init Y(1);

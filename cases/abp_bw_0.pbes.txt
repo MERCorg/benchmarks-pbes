@@ -1,0 +1,46 @@
+sort D = struct d1 | d2;
+     Error = struct e;
+     Bit = struct b0 | b1;
+     Enum4 = struct e3_4 | e2_4 | e1_4 | e0_4;
+
+map  invert: Bit -> Bit;
+     C4_: Enum4 # Bit # Bit # Bit # Bit -> Bit;
+     C4_1: Enum4 # Pos # Pos # Pos # Pos -> Pos;
+     C4_2: Enum4 # D # D # D # D -> D;
+     C4_3: Enum4 # Bool # Bool # Bool # Bool -> Bool;
+
+var  x1,y4,y3,y2,y1: Bit;
+     e4,e5,e6,e7: Enum4;
+     x2,y8,y7,y6,y5: Pos;
+     x3,y12,y11,y10,y9: D;
+     x4,y16,y15,y14,y13: Bool;
+eqn  invert(b1)  =  b0;
+     invert(b0)  =  b1;
+     C4_(e4, x1, x1, x1, x1)  =  x1;
+     C4_(e3_4, y4, y3, y2, y1)  =  y4;
+     C4_(e2_4, y4, y3, y2, y1)  =  y3;
+     C4_(e1_4, y4, y3, y2, y1)  =  y2;
+     C4_(e0_4, y4, y3, y2, y1)  =  y1;
+     C4_1(e5, x2, x2, x2, x2)  =  x2;
+     C4_1(e3_4, y8, y7, y6, y5)  =  y8;
+     C4_1(e2_4, y8, y7, y6, y5)  =  y7;
+     C4_1(e1_4, y8, y7, y6, y5)  =  y6;
+     C4_1(e0_4, y8, y7, y6, y5)  =  y5;
+     C4_2(e6, x3, x3, x3, x3)  =  x3;
+     C4_2(e3_4, y12, y11, y10, y9)  =  y12;
+     C4_2(e2_4, y12, y11, y10, y9)  =  y11;
+     C4_2(e1_4, y12, y11, y10, y9)  =  y10;
+     C4_2(e0_4, y12, y11, y10, y9)  =  y9;
+     C4_3(e7, x4, x4, x4, x4)  =  x4;
+     C4_3(e3_4, y16, y15, y14, y13)  =  y16;
+     C4_3(e2_4, y16, y15, y14, y13)  =  y15;
+     C4_3(e1_4, y16, y15, y14, y13)  =  y14;
+     C4_3(e0_4, y16, y15, y14, y13)  =  y13;
+
+glob dc,dc1,dc2,dc3,dc5,dc7,dc9,dc15,dc16,dc17,dc18,dc19,dc20: D;
+     dc4,dc6,dc8,dc10,dc11,dc12,dc13,dc14: Bit;
+
+pbes nu Y(s1_S: Pos, d_S: D, s7_K: Pos, d_K: D, b_K: Bit, s8_L: Pos, b_L: Bit, s9_R: Pos, d_R: D) =
+       ((exists e1_S: Bool, d3_S: D. val(if(e1_S, s1_S == 4, s1_S == 1))) || val(s7_K == 2) || val(s7_K == 2) || val(s8_L == 2) || val(s8_L == 2) || (exists e11_R: Bool. val(if(e11_R, s9_R == 5, s9_R == 2))) || (exists e12_R: Bool. val(s8_L == 1 && if(e12_R, s9_R == 6, s9_R == 3))) || (exists e10_R: Bool. val(s7_K == 4 && if(e10_R, s9_R == 4, s9_R == 1))) || (exists e9_R: Enum4. val((s7_K == 3 && C4_3(e9_R, s9_R == 4, s9_R == 4, s9_R == 1, s9_R == 1)) && C4_(e9_R, b1, b0, b0, b1) == b_K)) || (exists e2_S: Bool. val(if(e2_S, s1_S == 5, s1_S == 2) && s7_K == 1)) || (exists e3_S: Enum4. val((C4_3(e3_S, s1_S == 6, s1_S == 6, s1_S == 3, s1_S == 3) && s8_L == 3) && C4_(e3_S, b1, b0, b0, b1) == b_L)) || (exists e8_S: Bool. val(if(e8_S, s1_S == 6, s1_S == 3) && s8_L == 4))) && (forall e1_S: Bool, d3_S: D. val(!if(e1_S, s1_S == 4, s1_S == 1)) || Y(if(e1_S, 5, 2), d3_S, s7_K, d_K, b_K, s8_L, b_L, s9_R, d_R)) && (val(!(s7_K == 2)) || Y(s1_S, d_S, 4, dc5, dc6, s8_L, b_L, s9_R, d_R)) && (val(!(s7_K == 2)) || Y(s1_S, d_S, 3, d_K, b_K, s8_L, b_L, s9_R, d_R)) && (val(!(s8_L == 2)) || Y(s1_S, d_S, s7_K, d_K, b_K, 4, dc12, s9_R, d_R)) && (val(!(s8_L == 2)) || Y(s1_S, d_S, s7_K, d_K, b_K, 3, b_L, s9_R, d_R)) && (forall e11_R: Bool. val(!if(e11_R, s9_R == 5, s9_R == 2)) || Y(s1_S, d_S, s7_K, d_K, b_K, s8_L, b_L, if(e11_R, 6, 3), dc18)) && (forall e12_R: Bool. val(!(s8_L == 1 && if(e12_R, s9_R == 6, s9_R == 3))) || Y(s1_S, d_S, s7_K, d_K, b_K, 2, if(e12_R, b1, b0), if(e12_R, 1, 4), dc19)) && (forall e10_R: Bool. val(!(s7_K == 4 && if(e10_R, s9_R == 4, s9_R == 1))) || Y(s1_S, d_S, 1, dc9, dc10, s8_L, b_L, if(e10_R, 3, 6), dc17)) && (forall e9_R: Enum4. val(!((s7_K == 3 && C4_3(e9_R, s9_R == 4, s9_R == 4, s9_R == 1, s9_R == 1)) && C4_(e9_R, b1, b0, b0, b1) == b_K)) || Y(s1_S, d_S, 1, dc7, dc8, s8_L, b_L, C4_1(e9_R, 5, 3, 2, 6), C4_2(e9_R, d_K, dc20, d_K, dc16))) && (forall e2_S: Bool. val(!(if(e2_S, s1_S == 5, s1_S == 2) && s7_K == 1)) || Y(if(e2_S, 6, 3), d_S, 2, d_S, if(e2_S, b1, b0), s8_L, b_L, s9_R, d_R)) && (forall e3_S: Enum4. val(!((C4_3(e3_S, s1_S == 6, s1_S == 6, s1_S == 3, s1_S == 3) && s8_L == 3) && C4_(e3_S, b1, b0, b0, b1) == b_L)) || Y(C4_1(e3_S, 1, 5, 4, 2), C4_2(e3_S, dc2, d_S, dc1, d_S), s7_K, d_K, b_K, 1, dc13, s9_R, d_R)) && (forall e8_S: Bool. val(!(if(e8_S, s1_S == 6, s1_S == 3) && s8_L == 4)) || Y(if(e8_S, 5, 2), d_S, s7_K, d_K, b_K, 1, dc14, s9_R, d_R));
+
+init Y(1, dc, 1, dc3, dc4, 1, dc11, 1, dc15);

@@ -1,0 +1,4 @@
+pbes mu Y(s1_P,x'_P,x_P,s2_P,x'_P1,x_P1,c_C: Pos) =
+       val(c_C == 738) || Y(s1_P, x'_P, x_P, s2_P, x'_P1, x_P1, c_C) || val(s2_P == 1) && Y(s1_P, x'_P, x_P, 2, 1, c_C, c_C) || val(s2_P == 2) && Y(s1_P, x'_P, x_P, 3, c_C, x_P1, c_C) || val(s2_P == 3) && Y(s1_P, x'_P, x_P, 1, 1, 1, x_P1 + x'_P1) || val(s1_P == 1) && Y(2, 1, c_C, s2_P, x'_P1, x_P1, c_C) || val(s1_P == 2) && Y(3, c_C, x_P, s2_P, x'_P1, x_P1, c_C) || val(s1_P == 3) && Y(1, 1, 1, s2_P, x'_P1, x_P1, x_P + x'_P);
+
+init Y(1, 1, 1, 1, 1, 1, 1);

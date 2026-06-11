@@ -1,0 +1,59 @@
+sort Label = struct a_assign_readyA | a_read_readyA | a_assign_readyB | a_read_readyB | a_assign_turnA | a_assign_turnB | a_read_turnA | a_read_turnB | a_critA | a_critB | a_noncritA | a_noncritB;
+     TurnType = struct A | B;
+     Labels = Set(Label);
+     Component = struct c_ReadyA | c_ReadyB | c_Turn | c_procA | c_procB;
+     Components = Set(Component);
+
+map  npc,afc: Label -> Components;
+     elim: Label -> Labels;
+     conflict: Label # Label -> Bool;
+     blocking: Label -> Bool;
+
+var  a,a': Label;
+eqn  npc(a_assign_readyA)  =  {c_procA, c_ReadyA};
+     npc(a_read_readyA)  =  {c_procB, c_ReadyA};
+     npc(a_assign_readyB)  =  {c_procB, c_ReadyB};
+     npc(a_read_readyB)  =  {c_procA, c_ReadyB};
+     npc(a_assign_turnA)  =  {c_procB, c_Turn};
+     npc(a_assign_turnB)  =  {c_procA, c_Turn};
+     npc(a_read_turnA)  =  {c_procA, c_Turn};
+     npc(a_read_turnB)  =  {c_procB, c_Turn};
+     npc(a_critA)  =  {c_procA};
+     npc(a_critB)  =  {c_procB};
+     npc(a_noncritA)  =  {c_procA};
+     npc(a_noncritB)  =  {c_procB};
+     afc(a_assign_readyA)  =  {c_procA, c_ReadyA};
+     afc(a_read_readyA)  =  {c_procB};
+     afc(a_assign_readyB)  =  {c_procB, c_ReadyB};
+     afc(a_read_readyB)  =  {c_procA};
+     afc(a_assign_turnA)  =  {c_procB, c_Turn};
+     afc(a_assign_turnB)  =  {c_procA, c_Turn};
+     afc(a_read_turnA)  =  {c_procA};
+     afc(a_read_turnB)  =  {c_procB};
+     afc(a_critA)  =  {c_procA};
+     afc(a_critB)  =  {c_procB};
+     afc(a_noncritA)  =  {c_procA};
+     afc(a_noncritB)  =  {c_procB};
+     elim(a)  =  { a'': Label | exists c: Component. c in npc(a'') && c in afc(a) };
+     conflict(a, a')  =  exists c: Component. c in npc(a) && c in afc(a');
+     blocking(a_noncritA)  =  true;
+     blocking(a_noncritB)  =  true;
+     blocking(a_assign_readyA)  =  false;
+     blocking(a_read_readyA)  =  false;
+     blocking(a_assign_readyB)  =  false;
+     blocking(a_read_readyB)  =  false;
+     blocking(a_assign_turnA)  =  false;
+     blocking(a_assign_turnB)  =  false;
+     blocking(a_read_turnA)  =  false;
+     blocking(a_read_turnB)  =  false;
+     blocking(a_critA)  =  false;
+     blocking(a_critB)  =  false;
+
+pbes nu X(s1_procA,s2_procB: Pos, b_ReadyA,b_ReadyB: Bool, t_Turn: TurnType) =
+       (val(!(a_critA == a_noncritA)) || val(!(s1_procA == 5)) || Z(6, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(s1_procA == 1)) || Z(3, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_critB == a_noncritA)) || val(!(s2_procB == 5)) || Z(s1_procA, 6, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_noncritB == a_noncritA)) || val(!(s2_procB == 1)) || Z(s1_procA, 3, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_assign_turnA == a_noncritA)) || val(!(s2_procB == 4)) || Z(s1_procA, 2, b_ReadyA, b_ReadyB, A)) && (val(!(a_read_turnB == a_noncritA)) || val(!(s2_procB == 2 && t_Turn == B)) || Z(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_read_readyA == a_noncritA)) || val(!(s2_procB == 2 && !b_ReadyA)) || Z(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn)) && (forall e2_procB: Bool. val(!(a_assign_readyB == a_noncritA)) || val(!if(e2_procB, s2_procB == 6, s2_procB == 3)) || Z(s1_procA, if(e2_procB, 1, 4), b_ReadyA, if(e2_procB, false, true), t_Turn)) && (val(!(a_assign_turnB == a_noncritA)) || val(!(s1_procA == 4)) || Z(2, s2_procB, b_ReadyA, b_ReadyB, B)) && (val(!(a_read_turnA == a_noncritA)) || val(!(s1_procA == 2 && t_Turn == A)) || Z(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_read_readyB == a_noncritA)) || val(!(s1_procA == 2 && !b_ReadyB)) || Z(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (forall e1_procA: Bool. val(!(a_assign_readyA == a_noncritA)) || val(!if(e1_procA, s1_procA == 6, s1_procA == 3)) || Z(if(e1_procA, 1, 4), s2_procB, if(e1_procA, false, true), b_ReadyB, t_Turn)) && (forall a1: Label. (val(!(a_critA == a1)) || val(!(s1_procA == 5)) || X(6, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_noncritA == a1)) || val(!(s1_procA == 1)) || X(3, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_critB == a1)) || val(!(s2_procB == 5)) || X(s1_procA, 6, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_noncritB == a1)) || val(!(s2_procB == 1)) || X(s1_procA, 3, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_assign_turnA == a1)) || val(!(s2_procB == 4)) || X(s1_procA, 2, b_ReadyA, b_ReadyB, A)) && (val(!(a_read_turnB == a1)) || val(!(s2_procB == 2 && t_Turn == B)) || X(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_read_readyA == a1)) || val(!(s2_procB == 2 && !b_ReadyA)) || X(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn)) && (forall e2_procB: Bool. val(!(a_assign_readyB == a1)) || val(!if(e2_procB, s2_procB == 6, s2_procB == 3)) || X(s1_procA, if(e2_procB, 1, 4), b_ReadyA, if(e2_procB, false, true), t_Turn)) && (val(!(a_assign_turnB == a1)) || val(!(s1_procA == 4)) || X(2, s2_procB, b_ReadyA, b_ReadyB, B)) && (val(!(a_read_turnA == a1)) || val(!(s1_procA == 2 && t_Turn == A)) || X(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_read_readyB == a1)) || val(!(s1_procA == 2 && !b_ReadyB)) || X(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (forall e1_procA: Bool. val(!(a_assign_readyA == a1)) || val(!if(e1_procA, s1_procA == 6, s1_procA == 3)) || X(if(e1_procA, 1, 4), s2_procB, if(e1_procA, false, true), b_ReadyB, t_Turn)));
+     mu Z(s1_procA,s2_procB: Pos, b_ReadyA,b_ReadyB: Bool, t_Turn: TurnType) =
+       exists a1: Label. val(!blocking(a1)) && (val(a_critA == a1) && val(s1_procA == 5) || val(a_noncritA == a1) && val(s1_procA == 1) || val(a_critB == a1) && val(s2_procB == 5) || val(a_noncritB == a1) && val(s2_procB == 1) || val(a_assign_turnA == a1) && val(s2_procB == 4) || val(a_read_turnB == a1) && val(s2_procB == 2 && t_Turn == B) || val(a_read_readyA == a1) && val(s2_procB == 2 && !b_ReadyA) || (exists e2_procB: Bool. val(a_assign_readyB == a1) && val(if(e2_procB, s2_procB == 6, s2_procB == 3))) || val(a_assign_turnB == a1) && val(s1_procA == 4) || val(a_read_turnA == a1) && val(s1_procA == 2 && t_Turn == A) || val(a_read_readyB == a1) && val(s1_procA == 2 && !b_ReadyB) || (exists e1_procA: Bool. val(a_assign_readyA == a1) && val(if(e1_procA, s1_procA == 6, s1_procA == 3)))) && X0(s1_procA, s2_procB, b_ReadyA, b_ReadyB, t_Turn, a1);
+     nu X0(s1_procA,s2_procB: Pos, b_ReadyA,b_ReadyB: Bool, t_Turn: TurnType, a1: Label) =
+       (forall a'1: Label. val(!(conflict(a1, a'1) && a'1 != a_critA)) || (val(!(a_critA == a'1)) || val(!(s1_procA == 5)) || Z(6, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_noncritA == a'1)) || val(!(s1_procA == 1)) || Z(3, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_critB == a'1)) || val(!(s2_procB == 5)) || Z(s1_procA, 6, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_noncritB == a'1)) || val(!(s2_procB == 1)) || Z(s1_procA, 3, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_assign_turnA == a'1)) || val(!(s2_procB == 4)) || Z(s1_procA, 2, b_ReadyA, b_ReadyB, A)) && (val(!(a_read_turnB == a'1)) || val(!(s2_procB == 2 && t_Turn == B)) || Z(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_read_readyA == a'1)) || val(!(s2_procB == 2 && !b_ReadyA)) || Z(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn)) && (forall e2_procB: Bool. val(!(a_assign_readyB == a'1)) || val(!if(e2_procB, s2_procB == 6, s2_procB == 3)) || Z(s1_procA, if(e2_procB, 1, 4), b_ReadyA, if(e2_procB, false, true), t_Turn)) && (val(!(a_assign_turnB == a'1)) || val(!(s1_procA == 4)) || Z(2, s2_procB, b_ReadyA, b_ReadyB, B)) && (val(!(a_read_turnA == a'1)) || val(!(s1_procA == 2 && t_Turn == A)) || Z(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (val(!(a_read_readyB == a'1)) || val(!(s1_procA == 2 && !b_ReadyB)) || Z(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn)) && (forall e1_procA: Bool. val(!(a_assign_readyA == a'1)) || val(!if(e1_procA, s1_procA == 6, s1_procA == 3)) || Z(if(e1_procA, 1, 4), s2_procB, if(e1_procA, false, true), b_ReadyB, t_Turn))) && (forall a'1: Label. val(!(!conflict(a1, a'1) && a'1 != a_critA)) || (val(!(a_critA == a'1)) || val(!(s1_procA == 5)) || X0(6, s2_procB, b_ReadyA, b_ReadyB, t_Turn, a1)) && (val(!(a_noncritA == a'1)) || val(!(s1_procA == 1)) || X0(3, s2_procB, b_ReadyA, b_ReadyB, t_Turn, a1)) && (val(!(a_critB == a'1)) || val(!(s2_procB == 5)) || X0(s1_procA, 6, b_ReadyA, b_ReadyB, t_Turn, a1)) && (val(!(a_noncritB == a'1)) || val(!(s2_procB == 1)) || X0(s1_procA, 3, b_ReadyA, b_ReadyB, t_Turn, a1)) && (val(!(a_assign_turnA == a'1)) || val(!(s2_procB == 4)) || X0(s1_procA, 2, b_ReadyA, b_ReadyB, A, a1)) && (val(!(a_read_turnB == a'1)) || val(!(s2_procB == 2 && t_Turn == B)) || X0(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn, a1)) && (val(!(a_read_readyA == a'1)) || val(!(s2_procB == 2 && !b_ReadyA)) || X0(s1_procA, 5, b_ReadyA, b_ReadyB, t_Turn, a1)) && (forall e2_procB: Bool. val(!(a_assign_readyB == a'1)) || val(!if(e2_procB, s2_procB == 6, s2_procB == 3)) || X0(s1_procA, if(e2_procB, 1, 4), b_ReadyA, if(e2_procB, false, true), t_Turn, a1)) && (val(!(a_assign_turnB == a'1)) || val(!(s1_procA == 4)) || X0(2, s2_procB, b_ReadyA, b_ReadyB, B, a1)) && (val(!(a_read_turnA == a'1)) || val(!(s1_procA == 2 && t_Turn == A)) || X0(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn, a1)) && (val(!(a_read_readyB == a'1)) || val(!(s1_procA == 2 && !b_ReadyB)) || X0(5, s2_procB, b_ReadyA, b_ReadyB, t_Turn, a1)) && (forall e1_procA: Bool. val(!(a_assign_readyA == a'1)) || val(!if(e1_procA, s1_procA == 6, s1_procA == 3)) || X0(if(e1_procA, 1, 4), s2_procB, if(e1_procA, false, true), b_ReadyB, t_Turn, a1)));
+
+init X(1, 1, false, false, A);

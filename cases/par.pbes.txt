@@ -1,0 +1,39 @@
+sort DATA = struct d1 | d2;
+     error = struct ce | ae;
+     Bit = struct bit0 | bit1;
+     Frame = struct frame(getd: DATA, getb: Bit);
+     ACK = struct ac;
+     TimerSignal = struct st | ti | eto;
+     Enum3 = struct e2_3 | e1_3 | e0_3;
+
+map  invert: Bit -> Bit;
+     C3_: Enum3 # Pos # Pos # Pos -> Pos;
+     C3_1: Enum3 # Frame # Frame # Frame -> Frame;
+     C3_2: Enum3 # Bool # Bool # Bool -> Bool;
+
+var  x2,y3,y2,y1: Pos;
+     e1,e2,e3: Enum3;
+     x3,y6,y5,y4: Frame;
+     x4,y9,y8,y7: Bool;
+eqn  invert(bit1)  =  bit0;
+     invert(bit0)  =  bit1;
+     C3_(e1, x2, x2, x2)  =  x2;
+     C3_(e2_3, y3, y2, y1)  =  y3;
+     C3_(e1_3, y3, y2, y1)  =  y2;
+     C3_(e0_3, y3, y2, y1)  =  y1;
+     C3_1(e2, x3, x3, x3)  =  x3;
+     C3_1(e2_3, y6, y5, y4)  =  y6;
+     C3_1(e1_3, y6, y5, y4)  =  y5;
+     C3_1(e0_3, y6, y5, y4)  =  y4;
+     C3_2(e3, x4, x4, x4)  =  x4;
+     C3_2(e2_3, y9, y8, y7)  =  y9;
+     C3_2(e1_3, y9, y8, y7)  =  y8;
+     C3_2(e0_3, y9, y8, y7)  =  y7;
+
+glob dc,dc6,dc7,dc8,dc9,dc10,dc11,dc12,dc13,dc15,dc16,dc17,dc18: Frame;
+     dc1,dc2,dc3,dc4,dc5,dc14: Bit;
+
+pbes nu Y(s1_RM: Pos, f_RM: Frame, b_RM: Bit, s10_K: Pos, f_K: Frame, s11_RF: Pos, f_RF: Frame, b_RF: Bit, s12_L,s13_Ti: Pos) =
+       ((exists d_RM: DATA. val(s1_RM == 1)) || (exists e_K: Enum3. val(s10_K == 2)) || val(s11_RF == 3) || (exists e5_L: Enum3. val(s12_L == 2)) || val(s12_L == 3 && s13_Ti == 2) || val(s11_RF == 2 && s12_L == 1) || (exists e4_RF: Bool, d_RF: DATA. val((s10_K == 5 && s11_RF == 1) && if(e4_RF, frame(d_RF, invert(b_RF)), frame(d_RF, b_RF)) == f_K)) || val(s10_K == 4 && s11_RF == 1) || val(s10_K == 3 && s13_Ti == 2) || val(s1_RM == 4 && s12_L == 5) || val(s1_RM == 4 && s12_L == 4) || val(s1_RM == 4 && s13_Ti == 3) || val(s1_RM == 3 && s10_K == 1) || (exists e6_Ti: Bool. val(s1_RM == 2 && if(e6_Ti, s13_Ti == 2, s13_Ti == 1)))) && (forall d_RM: DATA. val(!(s1_RM == 1)) || Y(2, frame(d_RM, b_RM), dc1, s10_K, f_K, s11_RF, f_RF, b_RF, s12_L, s13_Ti)) && (forall e_K: Enum3. val(!(s10_K == 2)) || Y(s1_RM, f_RM, b_RM, C3_(e_K, 5, 4, 3), C3_1(e_K, f_K, dc9, dc8), s11_RF, f_RF, b_RF, s12_L, s13_Ti)) && (val(!(s11_RF == 3)) || Y(s1_RM, f_RM, b_RM, s10_K, f_K, 2, dc18, invert(getb(f_RF)), s12_L, s13_Ti)) && (forall e5_L: Enum3. val(!(s12_L == 2)) || Y(s1_RM, f_RM, b_RM, s10_K, f_K, s11_RF, f_RF, b_RF, C3_(e5_L, 3, 5, 4), s13_Ti)) && (val(!(s12_L == 3 && s13_Ti == 2)) || Y(s1_RM, f_RM, b_RM, s10_K, f_K, s11_RF, f_RF, b_RF, 1, 3)) && (val(!(s11_RF == 2 && s12_L == 1)) || Y(s1_RM, f_RM, b_RM, s10_K, f_K, 1, dc17, b_RF, 2, s13_Ti)) && (forall e4_RF: Bool, d_RF: DATA. val(!((s10_K == 5 && s11_RF == 1) && if(e4_RF, frame(d_RF, invert(b_RF)), frame(d_RF, b_RF)) == f_K)) || Y(s1_RM, f_RM, b_RM, 1, dc12, if(e4_RF, 2, 3), if(e4_RF, dc15, frame(d_RF, b_RF)), if(e4_RF, b_RF, dc14), s12_L, s13_Ti)) && (val(!(s10_K == 4 && s11_RF == 1)) || Y(s1_RM, f_RM, b_RM, 3, dc11, 1, dc16, b_RF, s12_L, s13_Ti)) && (val(!(s10_K == 3 && s13_Ti == 2)) || Y(s1_RM, f_RM, b_RM, 1, dc10, s11_RF, f_RF, b_RF, s12_L, 3)) && (val(!(s1_RM == 4 && s12_L == 5)) || Y(1, dc6, invert(getb(f_RM)), s10_K, f_K, s11_RF, f_RF, b_RF, 1, s13_Ti)) && (val(!(s1_RM == 4 && s12_L == 4)) || Y(2, f_RM, dc5, s10_K, f_K, s11_RF, f_RF, b_RF, 1, s13_Ti)) && (val(!(s1_RM == 4 && s13_Ti == 3)) || Y(2, f_RM, dc4, s10_K, f_K, s11_RF, f_RF, b_RF, s12_L, 1)) && (val(!(s1_RM == 3 && s10_K == 1)) || Y(4, f_RM, dc3, 2, f_RM, s11_RF, f_RF, b_RF, s12_L, s13_Ti)) && (forall e6_Ti: Bool. val(!(s1_RM == 2 && if(e6_Ti, s13_Ti == 2, s13_Ti == 1))) || Y(3, f_RM, dc2, s10_K, f_K, s11_RF, f_RF, b_RF, s12_L, 2));
+
+init Y(1, dc, bit0, 1, dc7, 1, dc13, bit0, 1, 1);

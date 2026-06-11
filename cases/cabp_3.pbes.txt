@@ -1,0 +1,49 @@
+sort DATA = struct d1 | d2;
+     error = struct ce | ae;
+     bit = struct bit0 | bit1;
+     Frame = struct frame(getd: DATA, getb: bit);
+     ACK = struct ac;
+     Enum3 = struct e2_3 | e1_3 | e0_3;
+
+map  invert: bit -> bit;
+     C3_: Enum3 # Pos # Pos # Pos -> Pos;
+     C3_1: Enum3 # Frame # Frame # Frame -> Frame;
+     C3_2: Enum3 # Bool # Bool # Bool -> Bool;
+     C3_3: Enum3 # bit # bit # bit -> bit;
+
+var  x2,y3,y2,y1: Pos;
+     e1,e2,e3,e6: Enum3;
+     x3,y6,y5,y4: Frame;
+     x4,y9,y8,y7: Bool;
+     x5,y12,y11,y10: bit;
+eqn  invert(bit1)  =  bit0;
+     invert(bit0)  =  bit1;
+     C3_(e1, x2, x2, x2)  =  x2;
+     C3_(e2_3, y3, y2, y1)  =  y3;
+     C3_(e1_3, y3, y2, y1)  =  y2;
+     C3_(e0_3, y3, y2, y1)  =  y1;
+     C3_1(e2, x3, x3, x3)  =  x3;
+     C3_1(e2_3, y6, y5, y4)  =  y6;
+     C3_1(e1_3, y6, y5, y4)  =  y5;
+     C3_1(e0_3, y6, y5, y4)  =  y4;
+     C3_2(e3, x4, x4, x4)  =  x4;
+     C3_2(e2_3, y9, y8, y7)  =  y9;
+     C3_2(e1_3, y9, y8, y7)  =  y8;
+     C3_2(e0_3, y9, y8, y7)  =  y7;
+     C3_3(e6, x5, x5, x5)  =  x5;
+     C3_3(e2_3, y12, y11, y10)  =  y12;
+     C3_3(e1_3, y12, y11, y10)  =  y11;
+     C3_3(e0_3, y12, y11, y10)  =  y10;
+
+glob dc,dc3,dc4,dc5,dc6,dc7,dc8: Frame;
+     dc1,dc2,dc14,dc15,dc16,dc17,dc18: bit;
+     dc9,dc10,dc11,dc12,dc13: DATA;
+
+pbes nu X(s1_RM: Pos, f_RM: Frame, b_RM: bit, s9_K: Pos, f_K: Frame, s10_RF: Pos, d_RF: DATA, b_RF,b_AS: bit, s12_L: Pos, b_L: bit, s13_AR: Pos, b_AR: bit) =
+       forall d3: DATA. Z(s1_RM, f_RM, b_RM, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3);
+     nu Z(s1_RM: Pos, f_RM: Frame, b_RM: bit, s9_K: Pos, f_K: Frame, s10_RF: Pos, d_RF: DATA, b_RF,b_AS: bit, s12_L: Pos, b_L: bit, s13_AR: Pos, b_AR: bit, d3: DATA) =
+       X0(s1_RM, f_RM, b_RM, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3);
+     mu X0(s1_RM: Pos, f_RM: Frame, b_RM: bit, s9_K: Pos, f_K: Frame, s10_RF: Pos, d_RF: DATA, b_RF,b_AS: bit, s12_L: Pos, b_L: bit, s13_AR: Pos, b_AR: bit, d3: DATA) =
+       (exists d_RM: DATA. val(d_RM == d3) && val(s1_RM == 1) && Z(2, frame(d_RM, b_RM), dc1, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3)) || (exists e_K: Enum3. val(false)) || (exists e5_L: Enum3. val(false)) || (exists e7_AR: Bool. val(false)) || (exists e4_RF: Bool, d3_RF: DATA. val(false)) || (exists d_RM: DATA. val(!(d_RM == d3)) && val(s1_RM == 1) && X0(2, frame(d_RM, b_RM), dc1, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3)) || (exists e_K: Enum3. val(s9_K == 2) && X0(s1_RM, f_RM, b_RM, C3_(e_K, 1, 4, 3), C3_1(e_K, dc6, dc5, f_K), s10_RF, d_RF, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3)) || val(s10_RF == 2) && X0(s1_RM, f_RM, b_RM, s9_K, f_K, 3, dc12, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3) || (exists e5_L: Enum3. val(s12_L == 2) && X0(s1_RM, f_RM, b_RM, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, C3_(e5_L, 1, 4, 3), C3_3(e5_L, dc16, dc15, b_L), s13_AR, b_AR, d3)) || val(s12_L == 4 && s13_AR == 1) && X0(s1_RM, f_RM, b_RM, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, 1, dc18, 1, b_AR, d3) || (exists e7_AR: Bool. val((s12_L == 3 && s13_AR == 1) && if(e7_AR, b_AR, invert(b_AR)) == b_L) && X0(s1_RM, f_RM, b_RM, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, 1, dc17, if(e7_AR, 2, 1), b_AR, d3)) || val(s12_L == 1) && X0(s1_RM, f_RM, b_RM, s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, 2, b_AS, s13_AR, b_AR, d3) || val(s10_RF == 3) && X0(s1_RM, f_RM, b_RM, s9_K, f_K, 1, dc13, invert(b_RF), invert(b_AS), s12_L, b_L, s13_AR, b_AR, d3) || val(s9_K == 4 && s10_RF == 1) && X0(s1_RM, f_RM, b_RM, 1, dc8, 1, dc11, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3) || (exists e4_RF: Bool, d3_RF: DATA. val((s9_K == 3 && s10_RF == 1) && if(e4_RF, frame(d3_RF, invert(b_RF)), frame(d3_RF, b_RF)) == f_K) && X0(s1_RM, f_RM, b_RM, 1, dc7, if(e4_RF, 1, 2), if(e4_RF, dc10, d3_RF), b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3)) || val(s1_RM == 2 && s13_AR == 2) && X0(1, dc3, invert(getb(f_RM)), s9_K, f_K, s10_RF, d_RF, b_RF, b_AS, s12_L, b_L, 1, invert(b_AR), d3) || val(s1_RM == 2 && s9_K == 1) && X0(2, f_RM, dc2, 2, f_RM, s10_RF, d_RF, b_RF, b_AS, s12_L, b_L, s13_AR, b_AR, d3);
+
+init X(1, dc, bit0, 1, dc4, 1, dc9, bit0, bit1, 1, dc14, 1, bit0);
